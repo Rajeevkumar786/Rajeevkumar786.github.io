@@ -518,4 +518,126 @@
       copyText(draft, 'Message draft copied');
     });
   }
+
+  // ==================== 30 LIVE DEPLOYED DEMOS ====================
+  const liveDemos = [
+    // Tools & Utilities (10)
+    { repo: 'Age-Calculator', title: 'Age Calculator', category: 'tools', label: 'Tool', desc: 'Compute exact age in years, months, and days from any birth date.' },
+    { repo: 'BMI-Calculator', title: 'BMI Calculator', category: 'tools', label: 'Tool', desc: 'Calculate Body Mass Index with instant health category feedback.' },
+    { repo: 'Chatgpt', title: 'ChatGPT UI Clone', category: 'tools', label: 'Tool', desc: 'Clean conversational chat interface inspired by ChatGPT.' },
+    { repo: 'Day-Predictor', title: 'Day Predictor', category: 'tools', label: 'Tool', desc: 'Predict the exact day of the week for any given date.' },
+    { repo: 'Language-Translator', title: 'Language Translator', category: 'tools', label: 'Tool', desc: 'Translate text across languages powered by the MyMemory API.' },
+    { repo: 'Notes-Keeper', title: 'Notes Keeper', category: 'tools', label: 'Tool', desc: 'Create, organize, and persist quick notes right in the browser.' },
+    { repo: 'Password-Generator', title: 'Password Generator', category: 'tools', label: 'Tool', desc: 'Generate strong, customizable passwords with one-click copy.' },
+    { repo: 'Stop-Watch', title: 'Stop Watch', category: 'tools', label: 'Tool', desc: 'Precision stopwatch timer with start, pause, and reset controls.' },
+    { repo: 'To-do-List', title: 'To-Do List', category: 'tools', label: 'Tool', desc: 'Manage daily tasks with add, complete, and delete workflows.' },
+    { repo: 'Typing-Speed-Test', title: 'Typing Speed Test', category: 'tools', label: 'Tool', desc: 'Measure typing speed (WPM) and accuracy in real time.' },
+
+    // API & Web Apps (7)
+    { repo: 'E-Commerce-Website', title: 'E-Commerce Website', category: 'api', label: 'Web App', desc: 'Responsive storefront UI with product catalog and cart layout.' },
+    { repo: 'Food-Ordering', title: 'Food Ordering App', category: 'api', label: 'Web App', desc: 'Interactive food menu and online ordering storefront interface.' },
+    { repo: 'Github-Profile-Finder', title: 'GitHub Profile Finder', category: 'api', label: 'API App', desc: 'Search any GitHub user and view live profile stats via REST API.' },
+    { repo: 'Meme-Generator', title: 'Meme Generator', category: 'api', label: 'API App', desc: 'Fetch random memes from the Imgflip API with quick share support.' },
+    { repo: 'Movie-Search-App', title: 'Movie Search App', category: 'api', label: 'API App', desc: 'Search movies and explore details powered by the OMDb API.' },
+    { repo: 'Music-Player', title: 'Music Player', category: 'api', label: 'Web App', desc: 'Browser audio player with track controls and clean player UI.' },
+    { repo: 'Wheather-App-', title: 'Weather App', category: 'api', label: 'API App', desc: 'Live city and geolocation weather lookup via WeatherAPI.' },
+
+    // Games & Interactive (6)
+    { repo: 'Dinosaur-Game', title: 'Dinosaur Game', category: 'games', label: 'Game', desc: 'Endless runner arcade game inspired by Chrome Dino.' },
+    { repo: 'Drag-and-Drop', title: 'Drag & Drop', category: 'games', label: 'Interactive', desc: 'Interactive HTML5 drag-and-drop card movement demo.' },
+    { repo: 'Jump-Game', title: 'Jump Game', category: 'games', label: 'Game', desc: 'Fast-paced obstacle-jumping browser mini-game.' },
+    { repo: 'Memory-Card', title: 'Memory Card Game', category: 'games', label: 'Game', desc: 'Flip-and-match card game built to test visual recall.' },
+    { repo: 'Quiz-App', title: 'Quiz App', category: 'games', label: 'Game', desc: 'Multiple-choice quiz experience with live score tracking.' },
+    { repo: 'Tic-Tac-Toe', title: 'Tic-Tac-Toe', category: 'games', label: 'Game', desc: 'Classic two-player grid game with win and draw detection.' },
+
+    // UI Widgets (7)
+    { repo: 'Analog-Watch', title: 'Analog Watch', category: 'ui', label: 'UI Widget', desc: 'Smooth real-time analog clock built with CSS and JavaScript.' },
+    { repo: 'Battery-Indicator', title: 'Battery Indicator', category: 'ui', label: 'UI Widget', desc: 'Live device battery level and charging status visualizer.' },
+    { repo: 'Blurring-Image', title: 'Blurring Image Loader', category: 'ui', label: 'UI Widget', desc: 'Progressive percentage-based image unblur loading animation.' },
+    { repo: 'Choice-Picker', title: 'Random Choice Picker', category: 'ui', label: 'UI Widget', desc: 'Enter comma-separated options and highlight a random pick.' },
+    { repo: 'FAQ-Application', title: 'FAQ Accordion', category: 'ui', label: 'UI Widget', desc: 'Clean expandable FAQ cards with smooth toggle interactions.' },
+    { repo: 'Hidden-Search', title: 'Hidden Search Widget', category: 'ui', label: 'UI Widget', desc: 'Compact expandable search bar micro-interaction.' },
+    { repo: 'Image-Filter', title: 'Image Filter Studio', category: 'ui', label: 'UI Widget', desc: 'Real-time CSS photo filter adjustments with instant preview.' }
+  ];
+
+  const demosGrid = document.getElementById('demosGrid');
+  const demosEmpty = document.getElementById('demosEmpty');
+  const demoFilterButtons = document.querySelectorAll('.demo-filter-pill');
+  const demoSearchInput = document.getElementById('demoSearchInput');
+  let activeDemoCategory = 'all';
+
+  function renderDemos() {
+    if (!demosGrid) return;
+    const query = demoSearchInput ? demoSearchInput.value.trim().toLowerCase() : '';
+    const filtered = liveDemos.filter((item) => {
+      const catMatch = activeDemoCategory === 'all' || item.category === activeDemoCategory;
+      const textMatch =
+        !query ||
+        item.title.toLowerCase().includes(query) ||
+        item.repo.toLowerCase().includes(query) ||
+        item.desc.toLowerCase().includes(query) ||
+        item.label.toLowerCase().includes(query);
+      return catMatch && textMatch;
+    });
+
+    demosGrid.innerHTML = filtered
+      .map((item) => {
+        const liveUrl = `https://rajeevkumar786.github.io/${item.repo}/`;
+        const srcUrl = `https://github.com/Rajeevkumar786/${item.repo}`;
+        return `
+          <article class="demo-card spotlight-card">
+            <div>
+              <div class="demo-card-top">
+                <span class="demo-cat-tag">${item.label}</span>
+                <span class="demo-live-dot" title="Live on GitHub Pages" aria-hidden="true"></span>
+              </div>
+              <h4 class="demo-card-title">${item.title}</h4>
+              <p class="demo-card-desc">${item.desc}</p>
+            </div>
+            <div class="demo-card-links">
+              <a href="${liveUrl}" target="_blank" rel="noopener noreferrer" class="demo-link-live">
+                <span>Live Demo</span>
+                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <line x1="10" y1="14" x2="21" y2="3"></line>
+                </svg>
+              </a>
+              <a href="${srcUrl}" target="_blank" rel="noopener noreferrer" class="demo-link-src">Source &rarr;</a>
+            </div>
+          </article>
+        `;
+      })
+      .join('');
+
+    if (demosEmpty) demosEmpty.hidden = filtered.length > 0;
+
+    if (!prefersReducedMotion) {
+      demosGrid.querySelectorAll('.spotlight-card').forEach((card) => {
+        card.addEventListener('pointermove', (e) => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+          card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+        });
+      });
+    }
+  }
+
+  demoFilterButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeDemoCategory = btn.getAttribute('data-demo-filter') || 'all';
+      demoFilterButtons.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-selected', String(active));
+      });
+      renderDemos();
+    });
+  });
+
+  if (demoSearchInput) {
+    demoSearchInput.addEventListener('input', renderDemos);
+  }
+
+  renderDemos();
 })();
