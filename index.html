@@ -568,6 +568,53 @@
             </div>
           </article>
         </div>
+
+        <!-- Live Deployed Projects Gallery (30 GitHub Pages Apps) -->
+        <div class="demos-section reveal" id="live-demos">
+          <div class="demos-header">
+            <div>
+              <span class="section-index">02.1 / Live Lab &middot; GitHub Pages</span>
+              <h3 class="demos-title">30 Deployed Web Demos &amp; Mini-Projects</h3>
+              <p class="demos-subtitle">Interactive HTML, CSS &amp; JavaScript apps, API integrations, browser games, and UI widgets — all live on GitHub Pages.</p>
+            </div>
+            <div class="demos-meta-badge">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              <span><strong>30 / 30</strong> Live Online</span>
+            </div>
+          </div>
+
+          <div class="demos-toolbar">
+            <div class="filter-group" role="tablist" aria-label="Filter live demos by category">
+              <button type="button" class="demo-filter-pill is-active" role="tab" aria-selected="true" data-demo-filter="all">All (30)</button>
+              <button type="button" class="demo-filter-pill" role="tab" aria-selected="false" data-demo-filter="tools">Tools (10)</button>
+              <button type="button" class="demo-filter-pill" role="tab" aria-selected="false" data-demo-filter="api">API &amp; Web Apps (7)</button>
+              <button type="button" class="demo-filter-pill" role="tab" aria-selected="false" data-demo-filter="games">Games (6)</button>
+              <button type="button" class="demo-filter-pill" role="tab" aria-selected="false" data-demo-filter="ui">UI Widgets (7)</button>
+            </div>
+
+            <div class="demos-search-wrap">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input
+                type="search"
+                id="demoSearchInput"
+                class="demos-search-input"
+                placeholder="Search 30 demos..."
+                aria-label="Search live demos"
+              />
+            </div>
+          </div>
+
+          <div class="demos-grid" id="demosGrid" aria-live="polite">
+            <!-- Rendered cleanly from script.js -->
+          </div>
+
+          <p class="demos-empty" id="demosEmpty" hidden>
+            No projects matched your search. Try another keyword or reset the filter to <strong>All (30)</strong>.
+          </p>
+        </div>
       </div>
     </section>
 
